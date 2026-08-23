@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+
+  /* ---- Design tokens (from Figma "Simple Design System") ---- */
+  --sds-color-border-default: #d9d9d9;
+  --sds-color-bg-positive: #14ae5c;
+  --sds-color-border-positive: #02542d;
+  --sds-color-positive-tint: #eefaf3;
+
+  --sds-space-100: 4px;
+  --sds-space-200: 8px;
+  --sds-space-400: 16px;
+  --sds-space-600: 24px;
+  --sds-space-1200: 48px;
+  --sds-space-1600: 64px;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-heading: #000000;
+  --text-role: #595959;
+  --text-body: #404040;
+  --text-muted: #808080;
+  --text-desc: #4d4d4d;
+  --text-placeholder: #737a73;
+
+  --shadow-card: 0 1px 2px rgba(2, 84, 45, 0.04);
+  --shadow-card-hover: 0 16px 32px -12px rgba(2, 84, 45, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  background: #fbfdfb;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
